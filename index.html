@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Student Body Measures · Descriptive Survey</title>
-  <meta name="description" content="A descriptive studies questionnaire that records gender, age, height, and weight for university students.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d4f3e'/%3E%3Crect x='3' y='8' width='2.2' height='5' fill='white'/%3E%3Crect x='6.9' y='5' width='2.2' height='8' fill='white'/%3E%3Crect x='10.8' y='3' width='2.2' height='10' fill='white'/%3E%3C/svg%3E">
+  <meta name="description"
+    content="A group descriptive-studies questionnaire. Classmates record gender, age, height, and weight, then combine their files into one dataset.">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d4f3e'/%3E%3Crect x='3' y='8' width='2.2' height='5' fill='white'/%3E%3Crect x='6.9' y='5' width='2.2' height='8' fill='white'/%3E%3Crect x='10.8' y='3' width='2.2' height='10' fill='white'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <div class="wrap">
     <header class="site-header">
       <p class="eyebrow">Portfolio Project 3 · Descriptive studies</p>
       <h1>Student Body Measures</h1>
-      <p class="lede">This questionnaire builds a dataset of university students. Each entry records gender, age, height, and weight, then adds body mass index. Use the summary to describe the group, and export the rows when you need them for a write-up.</p>
+      <p class="lede">Classmates can keep more than one research group. Each entry belongs to a group and records who collected it, plus the student’s gender, age, height, and weight, then adds body mass index. The summary and the dataset show the group you select.</p>
       <aside class="question">
         <p class="eyebrow">Research question</p>
-        <p>What is the pattern of height, weight, and body mass index among the university students who complete this survey?</p>
+        <p>What is the pattern of height, weight, and body mass index among the university students who complete this
+          survey?</p>
       </aside>
     </header>
 
@@ -25,10 +30,59 @@
     </noscript>
 
     <main>
+      <section class="card group-card" aria-labelledby="group-title">
+        <h2 id="group-title">Research group</h2>
+        <p class="hint group-lead">Name the group, then add the classmates in it. A group uses two to four names. Working alone uses one name. Save another name when a different group should have its own results.</p>
+        <form id="group-form" autocomplete="off" novalidate>
+          <label class="field">
+            <span>Group name</span>
+            <input id="group-name" name="group-name" type="text" maxlength="60" placeholder="e.g. Thursday lab group">
+          </label>
+          <div class="member-grid">
+            <label class="field">
+              <span>Classmate 1</span>
+              <input id="member-1" name="member-1" type="text" maxlength="40" placeholder="Name">
+            </label>
+            <label class="field">
+              <span>Classmate 2</span>
+              <input id="member-2" name="member-2" type="text" maxlength="40" placeholder="Optional">
+            </label>
+            <label class="field">
+              <span>Classmate 3</span>
+              <input id="member-3" name="member-3" type="text" maxlength="40" placeholder="Optional">
+            </label>
+            <label class="field">
+              <span>Classmate 4</span>
+              <input id="member-4" name="member-4" type="text" maxlength="40" placeholder="Optional">
+            </label>
+          </div>
+          <p id="group-status" class="status" role="status"></p>
+          <button class="button primary fit" type="submit">Save group</button>
+        </form>
+        <h3 class="subhead">Saved groups</h3>
+        <p id="group-empty" class="hint member-hint">No groups yet.</p>
+        <ul id="group-list" class="group-list" hidden></ul>
+      </section>
+
       <div class="layout">
         <section class="card" aria-labelledby="form-title">
           <h2 id="form-title">Add a record</h2>
           <form id="survey-form" autocomplete="off" novalidate>
+            <label class="field">
+              <span>Group</span>
+              <select id="record-group" name="group">
+                <option value="">Add a group first</option>
+              </select>
+              <small class="error" id="record-group-error"></small>
+            </label>
+            <label class="field">
+              <span>Recorded by</span>
+              <select id="recorder" name="recorder">
+                <option value="">Save the group first</option>
+              </select>
+              <small class="error" id="recorder-error"></small>
+            </label>
+
             <fieldset id="gender-field" aria-describedby="gender-error">
               <legend>Gender</legend>
               <div class="choices">
@@ -51,17 +105,20 @@
             <div class="trio">
               <label class="field">
                 <span>Age (years)</span>
-                <input id="age" name="age" type="number" inputmode="numeric" min="16" max="70" step="1" placeholder="e.g. 21">
+                <input id="age" name="age" type="number" inputmode="numeric" min="16" max="70" step="1"
+                  placeholder="e.g. 21">
                 <small class="error" id="age-error"></small>
               </label>
               <label class="field">
                 <span>Height (cm)</span>
-                <input id="height" name="height" type="number" inputmode="decimal" min="120" max="220" step="0.1" placeholder="e.g. 175">
+                <input id="height" name="height" type="number" inputmode="decimal" min="120" max="220" step="0.1"
+                  placeholder="e.g. 175">
                 <small class="error" id="height-error"></small>
               </label>
               <label class="field">
                 <span>Weight (kg)</span>
-                <input id="weight" name="weight" type="number" inputmode="decimal" min="30" max="200" step="0.1" placeholder="e.g. 70">
+                <input id="weight" name="weight" type="number" inputmode="decimal" min="30" max="200" step="0.1"
+                  placeholder="e.g. 70">
                 <small class="error" id="weight-error"></small>
               </label>
             </div>
@@ -74,7 +131,13 @@
         </section>
 
         <section class="card" aria-labelledby="summary-title">
-          <h2 id="summary-title">Summary</h2>
+          <div class="results-head">
+            <h2 id="summary-title">Summary</h2>
+            <label class="field results-field">
+              <span>Results for</span>
+              <select id="results-group"></select>
+            </label>
+          </div>
           <div class="stats">
             <div class="stat stat-wide">
               <span>Records</span>
@@ -97,6 +160,9 @@
               <b id="mean-bmi">—</b>
             </div>
           </div>
+          <h3 class="subhead">Collected by</h3>
+          <p id="member-empty" class="hint member-hint">Choose a group to split its records by classmate.</p>
+          <ul id="member-bars" class="bars" hidden></ul>
           <h3 class="subhead">Gender split</h3>
           <ul class="bars">
             <li data-gender="Male">
@@ -122,17 +188,21 @@
         <div class="table-toolbar">
           <h2 id="dataset-title">Dataset <span id="dataset-count" class="count">0 records</span></h2>
           <div class="toolbar-actions">
+            <button id="import-button" class="button secondary" type="button">Import CSV</button>
+            <input id="import-file" type="file" accept=".csv,text/csv" hidden>
             <button id="export-button" class="button secondary" type="button" disabled>Export CSV</button>
             <button id="clear-button" class="button secondary" type="button" disabled>Clear dataset</button>
           </div>
         </div>
-        <p id="empty-state" class="empty">No records yet. Add the first student above.</p>
+        <p id="empty-state" class="empty">No records yet. Choose a group and add the first student above.</p>
         <div class="table-scroll">
           <table id="records-table" hidden>
             <caption class="sr-only">Saved survey records</caption>
             <thead>
               <tr>
                 <th scope="col">ID</th>
+                <th scope="col">Group</th>
+                <th scope="col">Recorded by</th>
                 <th scope="col">Gender</th>
                 <th scope="col">Age</th>
                 <th scope="col">Height</th>
@@ -145,10 +215,11 @@
             <tbody id="records-body"></tbody>
           </table>
         </div>
-        <p class="footnote">Records stay in this browser on this computer. Export a CSV if you want a copy for your study. BMI uses weight in kilograms divided by height in metres squared. Bands follow the usual adult cut-offs: under 18.5 underweight, 18.5–24.9 healthy range, 25–29.9 overweight, 30 or above obese.</p>
+        <p class="footnote">The summary and the table show the group selected above. Export downloads that group. Import adds rows back into the group named in the file. BMI uses weight in kilograms divided by height in metres squared. Bands follow the usual adult cut-offs: under 18.5 underweight, 18.5–24.9 healthy range, 25–29.9 overweight, 30 or above obese.</p>
       </section>
     </main>
   </div>
   <script src="script.js"></script>
 </body>
+
 </html>

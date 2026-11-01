@@ -34,7 +34,8 @@ body {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
   color: inherit;
 }
@@ -102,6 +103,90 @@ h2 {
   color: var(--warn);
   background: #f8e8e4;
   border-radius: 10px;
+}
+
+.group-card {
+  margin-bottom: 20px;
+}
+
+.group-lead {
+  margin: -6px 0 14px;
+}
+
+.member-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.member-hint {
+  margin-top: 0;
+}
+
+.results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.results-head h2 {
+  margin-bottom: 0;
+}
+
+.results-field {
+  width: min(220px, 46%);
+  margin: 0;
+}
+
+.results-field select {
+  padding: 8px 10px;
+}
+
+.group-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.group-row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.group-row.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.group-row small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.group-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .layout {
@@ -196,7 +281,8 @@ legend {
   text-transform: uppercase;
 }
 
-.field input {
+.field input,
+.field select {
   width: 100%;
   padding: 11px 12px;
   background: #fff;
@@ -204,17 +290,24 @@ legend {
   border-radius: 10px;
 }
 
+.field select:disabled {
+  color: var(--muted);
+  background: var(--bg);
+}
+
 .field input::placeholder {
   color: #a39b90;
 }
 
-.field input:focus-visible {
+.field input:focus-visible,
+.field select:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
   border-color: var(--accent);
 }
 
 .field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
 fieldset[aria-invalid="true"] .choice {
   border-color: var(--warn);
 }
@@ -284,6 +377,10 @@ input[type="number"]::-webkit-inner-spin-button {
   width: 100%;
   background: var(--accent);
   color: #fff;
+}
+
+.button.primary.fit {
+  width: auto;
 }
 
 .button.primary:hover {
@@ -431,7 +528,7 @@ input[type="number"]::-webkit-inner-spin-button {
 
 table {
   width: 100%;
-  min-width: 760px;
+  min-width: 960px;
   border-collapse: collapse;
 }
 
@@ -517,13 +614,19 @@ tbody tr:hover {
 
   .layout,
   .trio,
-  .choices {
+  .choices,
+  .member-grid {
     grid-template-columns: 1fr;
   }
 
+  .results-head,
   .table-toolbar {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .results-field {
+    width: 100%;
   }
 
   .toolbar-actions .button {
@@ -541,6 +644,7 @@ tbody tr:hover {
     break-inside: avoid;
   }
 
+  .group-card,
   .layout,
   .toolbar-actions,
   .link-button {
